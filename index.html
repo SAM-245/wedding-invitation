@@ -109,4 +109,424 @@ p {
 
 /* Buttons */
 
-button
+button,
+.btn {
+    background: #782c48;
+    color: white;
+    border: 0;
+    border-radius: 30px;
+    padding: 13px 22px;
+    font: inherit;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    margin: 8px;
+}
+
+button:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid #a17a3c;
+    outline-offset: 3px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Grand Envelope */
+
+.env {
+    position: relative;
+    width: min(270px, 85%);
+    height: 175px;
+    margin: 52px auto 25px;
+    perspective: 900px;
+    filter: drop-shadow(0 13px 12px #6d3a3640);
+}
+
+.back {
+    position: absolute;
+    inset: 0;
+    background: #d9b78e;
+    border-radius: 5px;
+}
+
+.letter {
+    position: absolute;
+    left: 12%;
+    bottom: 8px;
+    width: 76%;
+    height: 148px;
+    background: #fffdf7;
+    border: 2px solid #b58b4b;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    transition:
+        transform 1.65s cubic-bezier(.2,.75,.2,1) 1.15s;
+}
+
+.pocket {
+    position: absolute;
+    inset: 0;
+    background: #eccaa1;
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 3;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 96px;
+    background: #d4a777;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+    transform-origin: top;
+    z-index: 4;
+    transition:
+        transform 1.35s ease,
+        z-index 0s .68s;
+}
+
+.seal {
+    position: absolute;
+    left: calc(50% - 20px);
+    top: 75px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #9b7040;
+    border: 2px solid #f2dba8;
+    color: #fff5e2;
+    display: grid;
+    place-items: center;
+    z-index: 5;
+    transition: opacity .35s;
+}
+
+.open .seal {
+    opacity: 0;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.open .letter {
+    transform: translateY(-115px);
+}
+
+/* Falling Petals */
+
+.petals {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 8;
+}
+
+.petals span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    opacity: 0;
+    color: #be7591;
+    font-size: clamp(16px, 4vw, 27px);
+}
+
+.active .petals span {
+    animation:
+        fall 2.5s linear var(--delay) forwards;
+}
+
+@keyframes fall {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    12% {
+        opacity: .9;
+    }
+
+    82% {
+        opacity: .9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(720px);
+    }
+}
+
+/* Wedding Invitation */
+
+.names {
+    font-size: clamp(25px, 6vw, 34px);
+    margin: 18px 0;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #865b3c;
+    font-style: italic;
+    margin: 20px 5px;
+}
+
+/* Saptapadi */
+
+.art {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    max-height: 440px;
+    object-fit: cover;
+    margin: 16px auto;
+    border: 2px solid #d2ad76;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px #57382c22;
+    animation: walk 5s ease-in-out infinite alternate;
+}
+
+@keyframes walk {
+    to {
+        transform: translateX(4px);
+    }
+}
+
+/* Wedding Details */
+
+.panel {
+    padding: 16px 12px;
+    border: 1px solid #c5a36c;
+    border-radius: 15px;
+    background: #fffaf3;
+    margin: 18px 0;
+}
+
+.reveal {
+    animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page" id="page">
+
+<!-- COVER PAGE -->
+
+<section id="cover">
+
+<div class="petals" aria-hidden="true">
+    <span style="--x:8%;--y:-20px;--delay:0s">❀</span>
+    <span style="--x:27%;--y:55px;--delay:.22s">✿</span>
+    <span style="--x:53%;--y:-10px;--delay:.1s">❀</span>
+    <span style="--x:76%;--y:80px;--delay:.35s">✿</span>
+    <span style="--x:94%;--y:5px;--delay:.18s">❀</span>
+    <span style="--x:15%;--y:150px;--delay:.44s">✿</span>
+    <span style="--x:39%;--y:125px;--delay:.29s">❀</span>
+    <span style="--x:65%;--y:185px;--delay:.52s">✿</span>
+    <span style="--x:87%;--y:140px;--delay:.39s">❀</span>
+    <span style="--x:5%;--y:230px;--delay:.56s">✿</span>
+    <span style="--x:30%;--y:260px;--delay:.6s">❀</span>
+    <span style="--x:57%;--y:245px;--delay:.64s">✿</span>
+    <span style="--x:80%;--y:270px;--delay:.7s">❀</span>
+</div>
+
+<p class="gold eyebrow">
+    ❀ A CELEBRATION OF LOVE ❀
+</p>
+
+<div class="divider">
+    ✦ ❀ ✦
+</div>
+
+<h1 class="cover-title">
+    Sampath<br>
+    <i style="font-size:24px">&amp;</i><br>
+    Nisha
+</h1>
+
+<p>Wednesday, 27 January 2027</p>
+
+<div class="env" id="env">
+    <div class="back"></div>
+    <div class="letter">❀ Wedding Invitation</div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal">✦</div>
+</div>
+
+<button id="open" type="button">
+    ✉ Open Wedding Invitation
+</button>
+
+</section>
+
+<!-- WEDDING INVITATION -->
+
+<section id="invite" class="hidden reveal">
+
+<p class="gold" style="font-size:13px">
+    || Sri Mahaganapathi Prasanna ||<br>
+    || Mundkur Sri Durga Parameshwari Prasanna ||
+</p>
+
+<div class="divider">
+    ✦ ❀ ✦
+</div>
+
+<p class="message">
+    With hearts full of happiness,<br>
+    we invite you to join us as we begin
+    our beautiful journey together.<br>
+    Your presence and blessings mean the world to us.
+</p>
+
+<h1 class="names">
+    Chi. Sampath Salian<br>
+    <i style="font-size:20px;color:#9b733c">with</i><br>
+    Chi. Sou Nisha R
+</h1>
+
+<img
+    class="art"
+    src="saptapadi.png"
+    alt="Traditional illustrated Saptapadi wedding ceremony"
+>
+
+<div class="panel">
+
+    <h2>Wedding Ceremony</h2>
+
+    <p>
+        <b>Wednesday, 27 January 2027</b><br>
+        Muhurtham: <b>11:50 AM</b><br>
+        Abhijin Lagnam
+    </p>
+
+    <p>
+        <b>Ramesha Mahabala Shetty Hall</b><br>
+        Bantara Bhavana, Padubidri
+    </p>
+
+    <a
+        class="btn"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://www.google.com/maps/search/?api=1&amp;query=Ramesha%20Mahabala%20Shetty%20Hall%20Padubidri"
+    >
+        📍 Open Venue in Maps
+    </a>
+
+</div>
+
+<p>
+    <i>Presents in Blessings Only.</i>
+</p>
+
+<button id="replay" type="button">
+    ↻ Replay Invitation
+</button>
+
+</section>
+
+</main>
+
+<script>
+(() => {
+
+    const page = document.getElementById('page');
+    const cover = document.getElementById('cover');
+    const invite = document.getElementById('invite');
+    const env = document.getElementById('env');
+    const open = document.getElementById('open');
+
+    let timer;
+
+    open.addEventListener('click', () => {
+
+        open.disabled = true;
+
+        page.classList.add('active');
+        env.classList.add('open');
+
+        timer = setTimeout(() => {
+
+            page.classList.remove('active');
+            cover.classList.add('hidden');
+            invite.classList.remove('hidden');
+
+            // Restart reveal animation
+            invite.style.animation = 'none';
+            void invite.offsetWidth;
+            invite.style.animation = '';
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        }, 3300);
+
+    });
+
+    document.getElementById('replay')
+        .addEventListener('click', () => {
+
+            clearTimeout(timer);
+
+            invite.classList.add('hidden');
+            cover.classList.remove('hidden');
+            env.classList.remove('open');
+            page.classList.remove('active');
+
+            open.disabled = false;
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        });
+
+})();
+</script>
+
+</body>
+</html>
